@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="view.javafx.controllers.CooperachasViewController"
+      spacing="15" style="-fx-background-color: #F0FFF0;">
+    
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+    
+    <!-- Panel de Búsqueda de Habitante -->
+    <VBox style="-fx-background-color: white; -fx-border-color: #228B22; -fx-border-width: 2;">
+        <padding>
+            <Insets top="15" right="15" bottom="15" left="15"/>
+        </padding>
+        
+        <Label text="Buscar y Seleccionar Habitante" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #006400;"/>
+        
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="10"/>
+            </padding>
+            <TextField fx:id="searchField" promptText="Buscar por nombre o CURP..." HBox.hgrow="ALWAYS" prefWidth="400"/>
+            <Button fx:id="btnBuscar" text="Buscar" onAction="#buscarHabitantes" style="-fx-background-color: #228B22; -fx-text-fill: white;"/>
+        </HBox>
+        
+        <TableView fx:id="tablaHabitantes" VBox.vgrow="ALWAYS" prefHeight="150">
+            <padding>
+                <Insets top="10"/>
+            </padding>
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                <TableColumn fx:id="colNombre" text="Nombre Completo" prefWidth="250"/>
+                <TableColumn fx:id="colCurp" text="CURP" prefWidth="180"/>
+                <TableColumn fx:id="colEdad" text="Edad" prefWidth="60"/>
+            </columns>
+        </TableView>
+    </VBox>
+    
+    <!-- Panel Principal con Resumen, Tabla y Formulario -->
+    <SplitPane dividerPositions="0.30, 0.65" VBox.vgrow="ALWAYS">
+        
+        <!-- Resumen General -->
+        <VBox style="-fx-background-color: white; -fx-border-color: #228B22; -fx-border-width: 2;">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label text="Resumen General" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #006400;"/>
+            <TextArea fx:id="resumenArea" editable="false" wrapText="true" VBox.vgrow="ALWAYS"
+                      style="-fx-font-family: monospaced; -fx-font-size: 11px;">
+                <VBox.margin>
+                    <Insets top="10"/>
+                </VBox.margin>
+            </TextArea>
+        </VBox>
+        
+        <!-- Tabla de Bimestres -->
+        <VBox style="-fx-background-color: white; -fx-border-color: #228B22; -fx-border-width: 2;">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label text="Detalle por Bimestre (0/1 = pendiente, 1/1 = pagado)" 
+                   style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #006400;"/>
+            <TableView fx:id="tablaBimestres" VBox.vgrow="ALWAYS">
+                <VBox.margin>
+                    <Insets top="10"/>
+                </VBox.margin>
+                <columns>
+                    <TableColumn fx:id="colAnio" text="Año" prefWidth="70"/>
+                    <TableColumn fx:id="colBimestre" text="Bimestre" prefWidth="90"/>
+                    <TableColumn fx:id="colCastillo" text="Castillo" prefWidth="80"/>
+                    <TableColumn fx:id="colMusica" text="Música" prefWidth="80"/>
+                    <TableColumn fx:id="colPaseo" text="Paseo" prefWidth="80"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="100"/>
+                </columns>
+            </TableView>
+        </VBox>
+        
+        <!-- Formulario de Registro -->
+        <VBox spacing="10" style="-fx-background-color: white; -fx-border-color: #228B22; -fx-border-width: 2;">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+            
+            <Label text="Registro de Cooperaciones" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #006400;"/>
+            
+            <CheckBox fx:id="descuentoCheckBox" text="¿Madre soltera o estudiante? (50% descuento)"
+                      style="-fx-font-weight: bold; -fx-text-fill: #006400;"/>
+            
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Tipo:" minWidth="100" style="-fx-font-weight: bold; -fx-text-fill: #006400;"/>
+                <ComboBox fx:id="tipoCombo" prefWidth="200">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Castillo"/>
+                            <String fx:value="Música"/>
+                            <String fx:value="Paseo"/>
+                            <String fx:value="Otros"/>
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+            </HBox>
+            
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Cantidad:" minWidth="100" style="-fx-font-weight: bold; -fx-text-fill: #006400;"/>
+                <Spinner fx:id="cantidadSpinner" prefWidth="100" editable="true"/>
+            </HBox>
+            
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Monto c/u:" minWidth="100" style="-fx-font-weight: bold; -fx-text-fill: #006400;"/>
+                <Label fx:id="montoLabel" text="$400.00" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #006400;"/>
+            </HBox>
+            
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Total a pagar:" minWidth="100" style="-fx-font-weight: bold; -fx-text-fill: #006400;"/>
+                <Label fx:id="totalLabel" text="$400.00" style="-fx-font-weight: bold; -fx-font-size: 16px; -fx-text-fill: #C80000;"/>
+            </HBox>
+            
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Fecha de pago:" minWidth="100" style="-fx-font-weight: bold; -fx-text-fill: #006400;"/>
+                <DatePicker fx:id="fechaPicker" prefWidth="200"/>
+            </HBox>
+            
+            <VBox fx:id="descripcionBox" spacing="5" managed="false" visible="false">
+                <Label text="Descripción:" style="-fx-font-weight: bold; -fx-text-fill: #006400;"/>
+                <TextField fx:id="descripcionField" promptText="Descripción para 'Otros'"/>
+            </VBox>
+            
+            <TextArea fx:id="infoPagoArea" editable="false" wrapText="true" prefHeight="80"
+                      style="-fx-background-color: #FFFFC8; -fx-border-color: orange; -fx-border-width: 1;"/>
+            
+            <HBox spacing="10" alignment="CENTER">
+                <Button fx:id="btnPagarTodo" text="Pagar Todo Pendiente" onAction="#pagarTodo" 
+                        style="-fx-background-color: #228B22; -fx-text-fill: white;" disable="true"/>
+                <Button fx:id="btnRegistrar" text="Registrar Pago" onAction="#registrarPago" 
+                        style="-fx-background-color: #32CD32; -fx-text-fill: white;" disable="true"/>
+            </HBox>
+        </VBox>
+    </SplitPane>
+</VBox>
